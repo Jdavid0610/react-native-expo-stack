@@ -114,7 +114,7 @@ export function RegisterScreen() {
 
             <Button
               title="Create Account"
-              onPress={onSubmit}
+              onPress={() => onSubmit()}
               loading={register.isPending}
             />
           </View>

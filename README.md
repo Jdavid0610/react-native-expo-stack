@@ -6,17 +6,17 @@ Production-ready React Native starter built with Expo, following domain-driven m
 
 | Category     | Technology                                           |
 | ------------ | ---------------------------------------------------- |
-| Framework    | Expo SDK 54, React Native 0.81, React 19             |
-| Language     | TypeScript 5.9 (strict mode)                         |
-| Routing      | Expo Router v6 (file-based)                          |
+| Framework    | Expo SDK 58, React Native 0.88, React 19.3           |
+| Language     | TypeScript 6.0 (strict mode)                         |
+| Routing      | Expo Router (file-based, versioned with the SDK)     |
 | Server State | @tanstack/react-query v5                             |
 | Client State | Zustand v5                                           |
-| Forms        | react-hook-form v7 + zod v4 + @hookform/resolvers v5 |
+| Forms        | react-hook-form v7 + zod v4 + @hookform/resolvers v7 |
 | HTTP         | Axios with interceptors                              |
 | Storage      | react-native-mmkv v4                                 |
 | Styling      | NativeWind v4 (Tailwind CSS)                         |
-| Animations   | react-native-reanimated v4                           |
-| Env Config   | react-native-config                                  |
+| Animations   | react-native-reanimated v4 + react-native-worklets   |
+| Env Config   | Expo `EXPO_PUBLIC_*` env vars (`.env` files)         |
 
 ## Architecture
 
@@ -238,7 +238,7 @@ const zustandStorage: StateStorage = {
 | `@shared/*`  | `./shared/*`  |
 | `@modules/*` | `./modules/*` |
 
-Configured in both `tsconfig.json` (for TypeScript) and `babel.config.js` (for Metro bundler).
+Configured once in `tsconfig.json` `paths`. Expo's Metro resolves them natively, so no Babel plugin is needed.
 
 ## Naming Conventions
 
@@ -252,7 +252,7 @@ Configured in both `tsconfig.json` (for TypeScript) and `babel.config.js` (for M
 
 ## Environment Setup
 
-Environment variables are managed via `react-native-config` with typed access:
+Environment variables are loaded by the Expo CLI from `.env` files (only `EXPO_PUBLIC_*` vars reach the app) with typed access:
 
 ```
 .env                -> Development (default)
@@ -274,10 +274,13 @@ env.EXPO_PUBLIC_APP_ENV; // 'development' | 'staging' | 'production'
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
+
+# Generate native projects (ios/ and android/ are gitignored, CNG)
+pnpm prebuild
 
 # Start development server
-npm prebuild
+pnpm start
 
 # Run on iOS
 npx expo run:ios
@@ -286,10 +289,16 @@ npx expo run:ios
 npx expo run:android
 
 # Type check
-npm run lint
+pnpm lint
+
+# Health check (config schema, SDK version alignment, peers)
+npx expo-doctor
+
+# Security audit
+pnpm audit
 
 # Clean reset
-npm run reset-project
+pnpm reset-project
 ```
 
 After modifying `babel.config.js`, always clear the Metro cache:

@@ -76,7 +76,7 @@ export function LoginScreen() {
 
           <Button
             title="Sign In"
-            onPress={onSubmit}
+            onPress={() => onSubmit()}
             loading={login.isPending}
           />
         </View>

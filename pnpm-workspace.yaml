@@ -1,1 +1,6 @@
 nodeLinker: hoisted
+
+overrides:
+  # @expo/fingerprint (via expo) pins minimatch ^10, which is affected by
+  # GHSA ReDoS / escape() advisories fixed only in 11.0.8+. Same CJS API.
+  '@expo/fingerprint>minimatch': ^11.0.12

@@ -107,7 +107,7 @@ export function ProfileScreen() {
 
           <Button
             title="Save Changes"
-            onPress={onSubmit}
+            onPress={() => onSubmit()}
             loading={updateProfile.isPending}
           />
         </View>
